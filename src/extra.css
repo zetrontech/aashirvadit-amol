@@ -196,7 +196,7 @@
   background: none;
   box-shadow: none;
   border-radius: 0;
-  width: min(94vw, 410px);
+  width: min(72vw, 290px);
   display: block;
   filter: drop-shadow(0 6px 18px #14020880);
 }
@@ -220,3 +220,15 @@
   pointer-events: none;
 }
 .hero-chest-mark svg { display: block; width: 100%; height: auto; }
+
+.hero-of {
+  color: var(--indigo-soft);
+  font-style: italic;
+  font-size: clamp(1.05rem, 3.6vw, 1.35rem);
+  margin: -0.1rem 0 0;
+  line-height: 1.1;
+  position: relative;
+  z-index: 3;
+}
+.hero-chest-mark { display: none; }
+@media (max-height: 760px) { .hero-of { font-size: 0.95rem; margin: -0.15rem 0 0; } }

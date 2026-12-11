@@ -14,7 +14,7 @@ import weddingfloral_default from "./lottie/weddingfloral.json";
 import invite from "./invite.js";
 import "./styles.css";
 import "./extra.css";
-import { Shloka, AMonogram, CoupleMark, DaysToGo, RsvpContacts, Credit, TapHint } from "./extras.jsx";
+import { Shloka, AMonogram, DaysToGo, RsvpContacts, Credit, TapHint } from "./extras.jsx";
 const import_lottie = { default: lottie };
 function DamaskCorner({ className: e = ``, draw: t = !1, delay: n = 0 }) {
   let r = t
@@ -1918,6 +1918,10 @@ function InvitePage() {
                   children: s.label,
                 }),
               }),
+              (0, import_jsx_runtime.jsx)(`p`, {
+                className: `hero-of`,
+                children: `of`,
+              }),
               (0, import_jsx_runtime.jsxs)(`h1`, {
                 className: `hero-names`,
                 children: [
@@ -1950,10 +1954,7 @@ function InvitePage() {
                       alt: `${o.groom} and ${o.bride}`,
                       className: `hero-photo`,
                     }),
-                    (0, import_jsx_runtime.jsx)(`span`, {
-                      className: `hero-chest-mark`,
-                      children: (0, import_jsx_runtime.jsx)(CoupleMark, {}),
-                    }),
+                    
                   ],
                 }),
               }),
