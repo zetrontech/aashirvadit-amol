@@ -171,3 +171,21 @@
 .fold-scene, .reveal-scene { cursor: pointer; }
 
 .card-names { font-size: clamp(1.7rem, 8.2vw, 2.8rem); }
+
+/* hero picture only uses the space left under the names (never rides up over them) */
+.hero-art { flex: 1 1 0; min-height: 0; position: relative; z-index: 1; }
+.hero-art > div, .hero-photo-wrap { height: 100%; min-height: 0; width: 100%; display: flex; align-items: flex-end; justify-content: center; }
+.hero-photo { height: 100%; width: auto; max-width: 100%; max-height: min(46svh, 430px); object-fit: contain; object-position: bottom center; }
+.hero-art > div, .hero-photo-wrap { width: auto; max-width: 100%; }
+@media (max-height: 760px) {
+  .hero { padding-top: 14px; padding-bottom: 52px; }
+  .hero-crown { width: min(34%, 150px); margin-bottom: 0.1rem; }
+  .hero-shloka { font-size: 0.95rem; margin-bottom: 0.15rem; }
+  .hero-blessings { font-size: 0.95rem; margin-bottom: 0.1rem; }
+  .hero-families { font-size: 1.05rem; margin-bottom: 0.3rem; }
+  .hero-request { font-size: 0.9rem; margin-bottom: 0.35rem; }
+  .hero-occasion { font-size: 1.1rem; margin-bottom: 0.1rem; }
+  .hero-names { font-size: clamp(2rem, 9.5vw, 3.4rem); margin: 0.1rem 0; }
+  .hero-mark { width: min(110px, 32%); margin: 0; }
+  .hero-hashtag-wrap { margin-top: 0.4rem; }
+}
