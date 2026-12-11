@@ -8,17 +8,34 @@ export function Shloka({ className = '' }) {
   return <p className={`shloka ${className}`} lang="hi">{invite.shloka}</p>
 }
 
-/* Monogram: Devanagari "अ" whose headline runs into a Latin "A" (Aashirvadit & Amol). */
+/* Monogram (client sketch): Hindi "अ" whose upright stroke is also the left leg of the English "A". */
+const A_DEVA = `M309 71Q244 71 195.5 103.5Q147 136 109.0 190.5Q71 245 36 311L74 333Q100 286 127.5 242.5Q155 199 191.0 171.5Q227 144 279 144Q312 144 341.5 158.5Q371 173 390.0 199.0Q409 225 409 260Q409 297 384.5 316.0Q360 335 327 335Q299 335 269.0 323.5Q239 312 216 301L173 374Q200 389 232.5 401.0Q265 413 299 413Q304 413 308 413Q335 430 349.0 453.5Q363 477 363 501Q363 527 347.0 544.0Q331 561 296 561Q268 561 224.0 547.5Q180 534 139 508L95 583Q139 609 183.5 621.0Q228 633 260 633Q306 633 338.0 613.5Q370 594 390.0 564.0Q410 534 419.5 502.5Q429 471 429 447Q429 431 424.0 413.0Q419 395 400 374Q406 369 413 360Q430 341 452.5 326.0Q475 311 519 311Q574 311 612 344L614 545H507L473 610V620H781L815 555V545H698L700 -10H690L610 42L611 243Q603 240 594.0 239.0Q585 238 575 238Q547 238 519.5 248.0Q492 258 472 271L468 269Q474 255 476.5 240.5Q479 226 479 213Q479 172 456.5 140.0Q434 108 396.0 89.5Q358 71 309 71Z`
 export function AMonogram({ className = '', color = '#6b0b22' }) {
   return (
-    <svg className={`amono ${className}`} viewBox="0 0 120 84" aria-label="अ A" role="img">
+    <svg className={`amono ${className}`} viewBox="66 200 1140 680" role="img" aria-label="अ A">
       <g fill={color}>
-        <text x="8" y="66" fontFamily="'Tiro Devanagari Hindi', 'Noto Serif Devanagari', serif" fontSize="58">अ</text>
-        <text x="55" y="66" fontFamily="'Playfair Display', Georgia, serif" fontSize="56" fontWeight="600">A</text>
+        <path transform="translate(50 855) scale(1 -1)" d={A_DEVA} />
+        <path d="M700 258 L766 258 L1138 855 L1068 855 Z" />
+        <path d="M1016 842 H1184 V857 H1016 Z" />
+        <path d="M742 628 H946 V652 H742 Z" />
       </g>
-      {/* shared headline (shirorekha) joining both letters */}
-      <rect x="7" y="22.4" width="70" height="3.4" rx="1.2" fill={color} />
     </svg>
+  )
+}
+
+/* "Tap to continue" hint for the intro screens. */
+export function TapHint({ show, className = '' }) {
+  return (
+    <motion.p
+      className={`tap-hint label ${className}`}
+      initial={{ opacity: 0 }}
+      animate={show ? { opacity: [0.55, 1, 0.55], y: [0, -4, 0] } : { opacity: 0 }}
+      transition={show ? { duration: 1.8, repeat: Infinity, ease: 'easeInOut' } : { duration: 0.3 }}
+      aria-hidden={!show}
+    >
+      <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.6" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true"><path d="M9 11V5.5a1.5 1.5 0 0 1 3 0V11m0-1.5a1.5 1.5 0 0 1 3 0V11m0-.5a1.5 1.5 0 0 1 3 0v4.5a6 6 0 0 1-6 6h-.6a6 6 0 0 1-4.9-2.5L4.3 15a1.5 1.5 0 0 1 2.3-1.9L9 15" /></svg>
+      Tap to continue
+    </motion.p>
   )
 }
 
@@ -71,12 +88,12 @@ export function DaysToGo() {
       transition={{ duration: 0.7, ease: [0.22, 1, 0.36, 1] }}
     >
       {big != null ? (
-        <p className="dtg-line">
-          <span className="dtg-num gold-text">{big}</span>
-          <span className="dtg-text script gold-text">{text}</span>
-        </p>
+        <>
+          <span className="dtg-medal"><span className="dtg-num">{big}</span></span>
+          <p className="dtg-text">{text}</p>
+        </>
       ) : (
-        <p className="dtg-line"><span className="dtg-text script gold-text">{text}</span></p>
+        <p className="dtg-text dtg-only">{text}</p>
       )}
       {sub && <p className="dtg-sub">{sub}</p>}
     </motion.div>

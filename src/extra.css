@@ -19,27 +19,59 @@
 }
 .hero-blessings b { color: var(--gold-light); font-style: normal; font-weight: 600; }
 
-.fold-amono { width: 78%; height: auto; transform: translate(-2%, 3px); }
+.fold-amono { width: 74%; height: auto; transform: translate(-1%, 2px); }
 .amono text { dominant-baseline: alphabetic; }
 
 .blessing-siblings { opacity: 0.8; margin-top: 0.25rem !important; }
 
-.dtg { text-align: center; margin: 1.6rem 0 0.4rem; }
-.dtg-line {
-  display: inline-flex;
-  align-items: baseline;
-  justify-content: center;
-  gap: 0.55rem;
-  margin: 0;
+.dtg {
+  text-align: center;
+  margin: 1.8rem 0 0.6rem;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  position: relative;
+  z-index: 2;
+}
+.dtg-medal {
+  display: grid;
+  place-items: center;
+  width: clamp(96px, 28vw, 120px);
+  aspect-ratio: 1;
+  border-radius: 50%;
+  background: radial-gradient(circle at 36% 30%, #ffe9a8, #e8b53c 48%, #9a6f24 100%);
+  box-shadow: 0 8px 26px #14020899, inset 0 -3px 8px #7a520c73, 0 0 0 5px #e8b53c33;
+  position: relative;
+}
+.dtg-medal:after {
+  content: "";
+  position: absolute;
+  inset: 8px;
+  border: 1px solid #6e480c80;
+  border-radius: 50%;
 }
 .dtg-num {
   font-family: var(--font-display);
-  font-size: clamp(3rem, 14vw, 4.2rem);
-  font-weight: 700;
+  font-weight: 800;
+  font-size: clamp(3.4rem, 15vw, 4.4rem);
   line-height: 1;
+  color: #6b0b22;
+  transform: translateY(-2px);
+  text-shadow: 0 1px 0 #fff5d199;
 }
-.dtg-text { font-size: clamp(1.9rem, 8vw, 2.6rem); line-height: 1.3; padding-block: 0.05em; }
-.dtg-sub { color: var(--indigo-soft); font-style: italic; margin: 0.2rem 0 0; font-size: 1rem; }
+.dtg-text {
+  font-family: var(--font-display);
+  color: #ffe9a8;
+  text-transform: uppercase;
+  letter-spacing: 0.28em;
+  text-indent: 0.28em;
+  font-weight: 600;
+  font-size: clamp(1.05rem, 4.6vw, 1.3rem);
+  margin: 0.85rem 0 0;
+  text-shadow: 0 2px 10px #14020899;
+}
+.dtg-only { font-size: clamp(1.1rem, 5vw, 1.45rem); letter-spacing: 0.16em; text-indent: 0.16em; }
+.dtg-sub { color: var(--indigo); font-style: italic; margin: 0.35rem 0 0; font-size: 1.05rem; }
 
 .rsvp-contacts { margin: 1.5rem auto 0; max-width: 360px; text-align: left; }
 .rsvp-contacts-title { text-align: center; margin: 0 0 0.7rem; }
@@ -92,3 +124,50 @@
 }
 
 .scratch-wrap { -webkit-user-select: none; user-select: none; }
+
+/* bigger seal so the monogram reads clearly */
+.fold-monogram { width: clamp(118px, 33vw, 150px); }
+
+/* names: script with a clear capital A, no clipped letters */
+.fold-names .script,
+.card-names .script,
+.hero-names .script,
+.blessing-person h3 {
+  font-family: "Parisienne", var(--font-script);
+}
+.fold-names .script,
+.card-names .script,
+.hero-names .script,
+.blessing-person h3,
+.closing-families,
+.dtg .gold-text {
+  padding-inline: 0.2em;
+  margin-inline: -0.2em;
+}
+.hero-names { font-size: clamp(2.3rem, 11vw, 4.8rem); position: relative; z-index: 3; }
+.hero-names .script { text-shadow: none; filter: drop-shadow(0 2px 6px #14020899); }
+.hero-occasion, .hero-families, .hero-request, .hero-blessings, .hero-shloka, .hero-mark { position: relative; z-index: 3; }
+
+/* tap to continue */
+.tap-hint {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  margin: 1.6rem 0 0;
+  color: var(--gold-light);
+  font-size: 0.8rem;
+  letter-spacing: 0.24em;
+  pointer-events: none;
+}
+.reveal-tap {
+  position: fixed;
+  left: 0;
+  right: 0;
+  justify-content: center;
+  bottom: calc(26px + env(safe-area-inset-bottom));
+  z-index: 80;
+  margin: 0;
+}
+.fold-scene, .reveal-scene { cursor: pointer; }
+
+.card-names { font-size: clamp(1.7rem, 8.2vw, 2.8rem); }

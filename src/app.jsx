@@ -14,7 +14,7 @@ import weddingfloral_default from "./lottie/weddingfloral.json";
 import invite from "./invite.js";
 import "./styles.css";
 import "./extra.css";
-import { Shloka, AMonogram, CoupleMark, DaysToGo, RsvpContacts, Credit } from "./extras.jsx";
+import { Shloka, AMonogram, CoupleMark, DaysToGo, RsvpContacts, Credit, TapHint } from "./extras.jsx";
 const import_lottie = { default: lottie };
 function DamaskCorner({ className: e = ``, draw: t = !1, delay: n = 0 }) {
   let r = t
@@ -372,9 +372,24 @@ function OmMark({ className: e = `` }) {
 function FoldScene({ onOpen: e, onTap: t }) {
   let [n, r] = (0, import_react.useState)(!1),
     [i, a] = (0, import_react.useState)(!1),
+    [hint, setHint] = (0, import_react.useState)(!1),
+    timers = (0, import_react.useRef)([]),
+    gone = (0, import_react.useRef)(!1),
     { couple: o } = invite;
+  (0, import_react.useEffect)(() => () => timers.current.forEach(clearTimeout), []);
+  const go = () => {
+    if (gone.current) return;
+    gone.current = !0;
+    timers.current.forEach(clearTimeout);
+    setHint(!1);
+    a(!0);
+    timers.current = [setTimeout(() => e(), 1700)];
+  };
   return (0, import_jsx_runtime.jsxs)(motion.div, {
     className: `fold-scene`,
+    onClick: () => {
+      hint && go();
+    },
     exit: { opacity: 0 },
     transition: { duration: 0.5 },
     children: [
@@ -403,6 +418,7 @@ function FoldScene({ onOpen: e, onTap: t }) {
                   children: `You are invited`,
                 }),
                 (0, import_jsx_runtime.jsx)(`div`, { className: `fold-rule` }),
+                (0, import_jsx_runtime.jsx)(TapHint, { show: hint }),
               ],
             }),
         }),
@@ -466,8 +482,10 @@ function FoldScene({ onOpen: e, onTap: t }) {
                     { count: 30, speed: 3, withPetals: !1 },
                   );
                 }, 520),
-                setTimeout(() => a(!0), 6200),
-                setTimeout(() => e(), 8e3));
+                timers.current.push(
+                  setTimeout(() => setHint(!0), 2600),
+                  setTimeout(() => go(), 14e3),
+                ));
             },
             disabled: n,
             "aria-label": `Open the invitation`,
@@ -947,7 +965,7 @@ function InviteCard() {
                 className: `card-photo-glow`,
               }),
               (0, import_jsx_runtime.jsx)(`img`, {
-                src: `/couple.png`,
+                src: `/couple.webp`,
                 alt: `${e.groom} and ${e.bride}`,
                 className: `card-photo`,
               }),
@@ -972,7 +990,21 @@ function InviteCard() {
 function RevealScene({ onComplete: e }) {
   let [t, n] = useAnimate(),
     [r, i] = (0, import_react.useState)(`through`),
+    [hint, setHint] = (0, import_react.useState)(!1),
+    skip = (0, import_react.useRef)(null),
     { occasion: a } = invite;
+  const waitOrTap = (ms) =>
+    new Promise((res) => {
+      const tt = setTimeout(() => {
+        skip.current = null;
+        res();
+      }, ms);
+      skip.current = () => {
+        clearTimeout(tt);
+        skip.current = null;
+        res();
+      };
+    });
   (0, import_react.useEffect)(() => {
     if (window.matchMedia(`(prefers-reduced-motion: reduce)`).matches) {
       i(`read`);
@@ -1001,7 +1033,10 @@ function RevealScene({ onComplete: e }) {
                 ease: [0.22, 1, 0.36, 1],
               },
             ),
-            await r(4e3),
+            await r(2200),
+            !t && setHint(!0),
+            await waitOrTap(9e3),
+            setHint(!1),
             !t &&
               (i(`signature`),
               a(o() - 90, window.innerHeight * 0.5, { count: 30, speed: 4 }),
@@ -1021,7 +1056,9 @@ function RevealScene({ onComplete: e }) {
   return (0, import_jsx_runtime.jsxs)(`div`, {
     className: `reveal-scene`,
     ref: t,
+    onClick: () => skip.current?.(),
     children: [
+      (0, import_jsx_runtime.jsx)(TapHint, { show: hint, className: `reveal-tap` }),
       (0, import_jsx_runtime.jsx)(motion.div, {
         className: `reveal-card`,
         initial: { scale: 0.34, opacity: 0, y: 70, filter: `blur(10px)` },
@@ -1833,8 +1870,8 @@ function InvitePage() {
       target: e,
       offset: [`start start`, `end start`],
     }),
-    n = useTransform(t, [0, 1], [0, -90]),
-    r = useTransform(t, [0, 1], [0, -40]),
+    n = useTransform(t, [0, 1], [0, 30]),
+    r = useTransform(t, [0, 1], [0, 0]),
     i = useTransform(t, [0, 1], [0, 60]),
     a = useTransform(t, [0, 0.8], [1, 0]),
     { couple: o, occasion: s } = invite;
@@ -1911,7 +1948,7 @@ function InvitePage() {
                       className: `hero-photo-halo`,
                     }),
                     (0, import_jsx_runtime.jsx)(`img`, {
-                      src: `/couple.png`,
+                      src: `/couple.webp`,
                       alt: `${o.groom} and ${o.bride}`,
                       className: `hero-photo`,
                     }),

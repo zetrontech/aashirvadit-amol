@@ -16,11 +16,11 @@ const invite = {
   },
   shloka: `॥ ॐ श्री गणेशाय नमः ॥`,
   blessingsOf: `Shri Ganesh`,
-  familiesLine: `The Garg Families`,
+  familiesLine: `The Garg Family`,
   occasion: {
     label: `Roka Ceremony`,
     labelHi: `रोका`,
-    hashtag: `#amolINforAASHIR`,
+    hashtag: `#AMOLinforAASHIR`,
   },
   event: {
     dateISO: `2026-12-14T18:00:00`,
@@ -41,7 +41,7 @@ const invite = {
   },
   closing: {
     line1: `With love and dhol beats,`,
-    line2: `The Garg Families`,
+    line2: `The Garg Family`,
     note: `Your blessings mean the world to us.`,
   },
   rsvp: {
