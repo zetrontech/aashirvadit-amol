@@ -8,19 +8,10 @@ export function Shloka({ className = '' }) {
   return <p className={`shloka ${className}`} lang="hi">{invite.shloka}</p>
 }
 
-/* Monogram (client sketch): Hindi "अ" whose upright stroke is also the left leg of the English "A". */
-const A_DEVA = `M309 71Q244 71 195.5 103.5Q147 136 109.0 190.5Q71 245 36 311L74 333Q100 286 127.5 242.5Q155 199 191.0 171.5Q227 144 279 144Q312 144 341.5 158.5Q371 173 390.0 199.0Q409 225 409 260Q409 297 384.5 316.0Q360 335 327 335Q299 335 269.0 323.5Q239 312 216 301L173 374Q200 389 232.5 401.0Q265 413 299 413Q304 413 308 413Q335 430 349.0 453.5Q363 477 363 501Q363 527 347.0 544.0Q331 561 296 561Q268 561 224.0 547.5Q180 534 139 508L95 583Q139 609 183.5 621.0Q228 633 260 633Q306 633 338.0 613.5Q370 594 390.0 564.0Q410 534 419.5 502.5Q429 471 429 447Q429 431 424.0 413.0Q419 395 400 374Q406 369 413 360Q430 341 452.5 326.0Q475 311 519 311Q574 311 612 344L614 545H507L473 610V620H781L815 555V545H698L700 -10H690L610 42L611 243Q603 240 594.0 239.0Q585 238 575 238Q547 238 519.5 248.0Q492 258 472 271L468 269Q474 255 476.5 240.5Q479 226 479 213Q479 172 456.5 140.0Q434 108 396.0 89.5Q358 71 309 71Z`
-export function AMonogram({ className = '', color = '#6b0b22' }) {
-  return (
-    <svg className={`amono ${className}`} viewBox="66 200 1140 680" role="img" aria-label="अ A">
-      <g fill={color}>
-        <path transform="translate(50 855) scale(1 -1)" d={A_DEVA} />
-        <path d="M700 258 L766 258 L1138 855 L1068 855 Z" />
-        <path d="M1016 842 H1184 V857 H1016 Z" />
-        <path d="M742 628 H946 V652 H742 Z" />
-      </g>
-    </svg>
-  )
+/* Monogram: अ + A sharing one stem, with a peacock rising from the अ and its tail flowing out of the A. */
+import monogramSvg from './monogram.svg?raw'
+export function AMonogram({ className = '' }) {
+  return <span className={`amono-art ${className}`} dangerouslySetInnerHTML={{ __html: monogramSvg }} />
 }
 
 /* "Tap to continue" hint for the intro screens. */

@@ -1934,9 +1934,7 @@ function InvitePage() {
                   }),
                 ],
               }),
-              (0, import_jsx_runtime.jsx)(CoupleMark, {
-                className: `hero-mark`,
-              }),
+              
               (0, import_jsx_runtime.jsx)(motion.div, {
                 className: `hero-art`,
                 style: { y: n },
@@ -1951,6 +1949,10 @@ function InvitePage() {
                       src: `/couple.webp`,
                       alt: `${o.groom} and ${o.bride}`,
                       className: `hero-photo`,
+                    }),
+                    (0, import_jsx_runtime.jsx)(`span`, {
+                      className: `hero-chest-mark`,
+                      children: (0, import_jsx_runtime.jsx)(CoupleMark, {}),
                     }),
                   ],
                 }),

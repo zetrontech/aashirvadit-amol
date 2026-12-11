@@ -189,3 +189,34 @@
   .hero-mark { width: min(110px, 32%); margin: 0; }
   .hero-hashtag-wrap { margin-top: 0.4rem; }
 }
+
+/* opening monogram: ornamental lockup instead of the coin */
+.fold-monogram {
+  aspect-ratio: auto;
+  background: none;
+  box-shadow: none;
+  border-radius: 0;
+  width: min(94vw, 410px);
+  display: block;
+  filter: drop-shadow(0 6px 18px #14020880);
+}
+.fold-monogram .fold-mono-ring, .fold-monogram .fold-mono-pulse { display: none; }
+.amono-art, .amono-svg { display: block; width: 100%; height: auto; }
+
+/* briefcase · heart · stethoscope sits on the chests of the couple */
+.hero-chest-mark {
+  position: absolute;
+  z-index: 2;
+  left: 50%;
+  top: 63%;
+  transform: translate(-50%, -50%);
+  width: 40%;
+  max-width: 150px;
+  padding: 3px 8px;
+  border: 1px solid #e8b53c8c;
+  border-radius: 999px;
+  background: #4e0a1ebf;
+  box-shadow: 0 2px 10px #14020866;
+  pointer-events: none;
+}
+.hero-chest-mark svg { display: block; width: 100%; height: auto; }
