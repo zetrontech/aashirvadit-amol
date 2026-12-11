@@ -374,6 +374,7 @@ function FoldScene({ onOpen: e, onTap: t }) {
     [i, a] = (0, import_react.useState)(!1),
     [hint, setHint] = (0, import_react.useState)(!1),
     timers = (0, import_react.useRef)([]),
+    btnRef = (0, import_react.useRef)(null),
     gone = (0, import_react.useRef)(!1),
     { couple: o } = invite;
   (0, import_react.useEffect)(() => () => timers.current.forEach(clearTimeout), []);
@@ -387,8 +388,10 @@ function FoldScene({ onOpen: e, onTap: t }) {
   };
   return (0, import_jsx_runtime.jsxs)(motion.div, {
     className: `fold-scene`,
-    onClick: () => {
-      hint && go();
+    onClick: (ev) => {
+      if (!n) {
+        if (!ev.target.closest(`.fold-btn`)) btnRef.current?.click();
+      } else hint && go();
     },
     exit: { opacity: 0 },
     transition: { duration: 0.5 },
@@ -465,6 +468,7 @@ function FoldScene({ onOpen: e, onTap: t }) {
         transition: { duration: 0.8, delay: n ? 1.1 : 0, ease: `easeIn` },
         children: [
           (0, import_jsx_runtime.jsx)(`button`, {
+            ref: btnRef,
             className: `fold-btn`,
             onClick: (i) => {
               if (n) return;
@@ -2261,6 +2265,15 @@ function ParticleLayer({ petals: e = !0, onReady: t }) {
     })
   );
 }
+var SONGS = {
+  "/sweetheart": `/song-sweetheart.mp3`,
+  "/rangi-saari": `/song-rangi-saari.mp3`,
+  "/jab-tenu-takiya-main": `/song-jab-tenu-takiya-main.mp3`,
+};
+function songForPath() {
+  const p = location.pathname.replace(/\/+$/, ``).toLowerCase();
+  return SONGS[p] || `/music.mp3`;
+}
 var SCENE = { FOLD: `fold`, REVEAL: `reveal`, INVITE: `invite` },
   HOLD = new URLSearchParams(location.search).has(`hold`);
 function App() {
@@ -2378,7 +2391,7 @@ function App() {
           autoPlay: !0,
           loop: !0,
           preload: `auto`,
-          src: `/music.mp3`,
+          src: songForPath(),
         }),
       ],
     })
